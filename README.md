@@ -22,7 +22,7 @@ Không có tool nào gửi mail: thư soạn ra nằm trong Drafts, bạn tự m
    file `outlook-mcp-<phiên bản>-windows.zip` và `.zip.sha256`.
 2. Đối chiếu mã SHA256 (giá trị in ra phải trùng nội dung file `.sha256`):
    ```bash
-   Get-FileHash .\outlook-mcp-0.3.2-windows.zip
+   Get-FileHash .\outlook-mcp-0.3.3-windows.zip
    ```
 3. Giải nén, mở PowerShell trong thư mục giải nén, chạy:
    ```bash
