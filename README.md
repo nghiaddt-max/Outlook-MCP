@@ -22,7 +22,7 @@ Không có tool nào gửi mail: thư soạn ra nằm trong Drafts, bạn tự m
    file `outlook-mcp-<phiên bản>-windows.zip` và `.zip.sha256`.
 2. Đối chiếu mã SHA256 (giá trị in ra phải trùng nội dung file `.sha256`):
    ```bash
-   Get-FileHash .\outlook-mcp-0.3.3-windows.zip
+   Get-FileHash .\outlook-mcp-0.3.4-windows.zip
    ```
 3. Giải nén, mở PowerShell trong thư mục giải nén, chạy:
    ```bash
@@ -132,7 +132,10 @@ Ví dụ câu lệnh cho Claude:
 
 ## 5. Bảo mật
 
-- **Chỉ đọc/ghi file trong thư mục được phép.** Mặc định **chỉ** `%USERPROFILE%\Downloads\Outlook-MCP`.
+- **Chỉ đọc/ghi file trong thư mục được phép.** Mặc định: `%USERPROFILE%\Downloads\Outlook-MCP` và, khi dùng trong
+  **Claude Code**, thư mục làm việc của phiên (biến `CLAUDE_PROJECT_DIR` do Claude Code đặt). Thư mục phiên quá rộng
+  (gốc ổ đĩa, thư mục người dùng, AppData, Windows, Program Files) bị bỏ qua; tắt hẳn bằng `OUTLOOK_MCP_SESSION_DIR=0`.
+  Claude Desktop Chat/Cowork không có biến này nên chỉ dùng được thư mục mặc định và thư mục khai báo.
   Áp dụng cho `outlook_save_attachments` (nơi lưu) và tham số `attachments` của các tool soạn nháp (file lấy để đính kèm).
   Thư mục khác phải khai báo rõ bằng biến môi trường `OUTLOOK_MCP_ALLOWED_DIRS` (cách nhau `;`) trong cấu hình MCP.
   Chỉ khai báo thư mục **dữ liệu** (hồ sơ, bản vẽ), không khai báo thư mục chứa mã nguồn/công cụ:
